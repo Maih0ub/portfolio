@@ -132,19 +132,22 @@ html[lang="ar"] .name {
   font-size: clamp(1.1rem, 4.4vw, 1.5rem);
   font-weight: 400;
   letter-spacing: -.01em;
-  color: var(--ink);
+  color: #4895EF;
 }
 .tagline > span {
   display: inline-block;
   direction: ltr;
   unicode-bidi: isolate;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
   animation: growTyping 2.5s ease-in-out infinite;
 }
 @keyframes growTyping {
-  0%   { clip-path: inset(0 100% 0 0); }
-  40%  { clip-path: inset(0 0 0 0); }
-  80%  { clip-path: inset(0 0 0 0); }
-  100% { clip-path: inset(0 100% 0 0); }
+  0%   { width: 0; }
+  40%  { width: 26ch; }
+  80%  { width: 26ch; }
+  100% { width: 0; }
 }
 
 .roles {
@@ -477,17 +480,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
 ::view-transition-old(root) { animation-duration: .18s; }
 ::view-transition-new(root) { animation-duration: .22s; }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-  }
-  .tagline > span { animation: none !important; clip-path: none !important; }
-  .rise { opacity: 1 !important; transform: none !important; animation: none !important; }
-  html.js .reveal { opacity: 1 !important; transform: none !important; }
-}
 
 /* =============================================================
    Centred hero, tech icons, typing paragraph, project strip
@@ -544,7 +536,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .hero-c .tagline {
   margin-top: .55rem;
   font-size: clamp(1.02rem, 3.6vw, 1.28rem);
-  color: var(--muted);
+  color: #4895EF;
 }
 
 .hero-actions {
