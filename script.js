@@ -2,8 +2,6 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   /* top bar hairline after scrolling */
   var bar = document.querySelector('.topbar');
   if (bar) {
@@ -34,8 +32,6 @@
   function initTyping() {
     var blocks = document.querySelectorAll('[data-typing]');
     Array.prototype.forEach.call(blocks, function (el) {
-      if (reduceMotion) { return; }
-
       var units = [];
       Array.prototype.slice.call(el.childNodes).forEach(function (node) {
         if (node.nodeType === 3) {
@@ -124,7 +120,7 @@
       render();
     }
     function start() {
-      if (timer || paused || reduceMotion) { return; }
+      if (timer || paused) { return; }
       timer = window.setInterval(function () { go(index + 1); }, DELAY);
     }
     function stop() {
@@ -226,7 +222,7 @@
       }
 
       function start() {
-        if (timer || paused || reduceMotion || m.max === 0) { return; }
+        if (timer || paused || m.max === 0) { return; }
         timer = window.setInterval(function () { go(index + 1); }, DELAY);
       }
       function stop() {
